@@ -19,7 +19,7 @@
   <sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author
 </p>
 
-**[Project page](https://wenooi.github.io/W2Rep/)** · **[Paper](https://arxiv.org/abs/2609.35464)**
+**[Project page](https://wenooi.github.io/W2Rep/)** · **[Paper](https://arxiv.org/abs/2609.35464)** · **[Weights (Hugging Face)](https://huggingface.co/Wenn11/W2Rep)**
 
 <img src="docs/assets/training_paradigms.png" width="100%" alt="Image SSL, video SSL, and W2Rep training paradigms">
 
@@ -74,6 +74,33 @@ train.py                 distributed pretraining entry point
 
 The static project page lives in [`docs/`](docs/) and can be published directly
 with GitHub Pages.
+
+## Pretrained weights
+
+Inference-only (`float32`, `.safetensors`) EMA visual encoder weights are
+hosted on Hugging Face at [`Wenn11/W2Rep`](https://huggingface.co/Wenn11/W2Rep).
+Optimizer states, student copies, and pretraining predictors are omitted so
+only the retained visual encoder parameters are distributed.
+
+| Model | File | Pretraining | Params | Size | SHA-256 (prefix) |
+|:---|:---|:---|:---:|:---:|:---|
+| **W2Rep ViT-B/16** | [`w2rep_vitb16.safetensors`](https://huggingface.co/Wenn11/W2Rep/blob/main/w2rep_vitb16.safetensors) | SSv2, 100k steps (`3.22e18` MACs) | 85.66M | 326.8 MB | `c88adca9d202` |
+
+Download via the Hugging Face CLI:
+
+```bash
+hf download Wenn11/W2Rep w2rep_vitb16.safetensors --local-dir ./checkpoints
+```
+
+Load the `.safetensors` state dict directly in Python:
+
+```python
+from huggingface_hub import hf_hub_download
+from safetensors.torch import load_file
+
+ckpt_path = hf_hub_download(repo_id="Wenn11/W2Rep", filename="w2rep_vitb16.safetensors")
+state_dict = load_file(ckpt_path, device="cpu")
+```
 
 ## Cross-frame feature visualization
 
@@ -264,5 +291,5 @@ SHA-256. Both full and encoder-only checkpoints use the same evaluation CLI.
 ## License
 
 The source code is released under the
-[Apache License 2.0](LICENSE). Pretrained model weights are not included in
-this release.
+[Apache License 2.0](LICENSE). Pretrained ViT-B/16 weights are hosted on
+[Hugging Face](https://huggingface.co/Wenn11/W2Rep).
